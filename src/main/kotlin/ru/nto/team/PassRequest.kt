@@ -3,8 +3,6 @@ package ru.nto.team
 import java.time.LocalDateTime
 import jakarta.persistence.*
 
-// TODO: JPA entity for pass_request, including a staff association and generated Long ID.
-// No @Entity yet: the unfinished model must not prevent application startup.
 @Entity
 @Table(name = "pass_request")
 class PassRequest(

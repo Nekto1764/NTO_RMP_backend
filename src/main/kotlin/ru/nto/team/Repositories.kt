@@ -1,6 +1,17 @@
 package ru.nto.team
 
-// TODO: extend JpaRepository only after the corresponding JPA model is connected.
-// These interfaces are intentionally not active Spring Data repositories yet.
-interface StaffRepository
-interface PassRequestRepository
+import org.springframework.data.jpa.repository.JpaRepository
+
+interface StaffRepository : JpaRepository<Staff, Long> {
+    fun findByCode(code: String): Staff?
+}
+
+interface PassRequestRepository : JpaRepository<PassRequest, Long> {
+    fun findByHost(host: Staff): List<PassRequest>
+
+    fun findByHost_IdAndPhoneAndStatusIn(
+        hostId: Long,
+        phone: String,
+        statuses: Collection<RequestStatus>,
+    ): List<PassRequest>
+}
